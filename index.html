@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TELEGRAM REPORT</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #e3f2fd;
+    }.container {
+  max-width: 900px;
+  margin: 30px auto;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.header {
+  background: #2196f3;
+  color: white;
+  padding: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 15px;
+  border: 1px solid #ddd;
+  vertical-align: top;
+}
+
+.label {
+  width: 30%;
+  background: #bbdefb;
+  font-weight: bold;
+  color: #0d47a1;
+}
+
+textarea, input {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+textarea {
+  height: 120px;
+  resize: none;
+}
+
+/* Khusus untuk textarea email */
+#email {
+  height: 100px;
+  resize: vertical;
+}
+
+.button {
+  display: block;
+  width: 90%;
+  margin: 20px auto;
+  padding: 15px;
+  background: linear-gradient(45deg, #1e88e5, #42a5f5);
+  color: white;
+  text-align: center;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.button:hover {
+  opacity: 0.8;
+}
+
+.footer {
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  color: #333;
+}
+
+  </style>
+</head>
+<body><div class="container">
+  <div class="header">
+    rápjie (δ)
+  </div>
+  <table>
+    <tr>
+      <td class="label">Email Tujuan</td>
+      <td>
+        <textarea id="email" placeholder="contoh:&#10;abuse@telegram.org&#10;stopCA@telegram.org&#10;dmca@telegram.org"></textarea>
+      </td>
+    </tr>
+    <tr>
+      <td class="label">Subject</td>
+      <td>
+        <input id="subject" placeholder="(Opsional)">
+      </td>
+    </tr>
+    <tr>
+      <td class="label">Pesan Laporan</td>
+      <td>
+        <textarea id="pesan" placeholder="Silahkan Tulis Detail Laporan Anda Disini."></textarea>
+      </td>
+    </tr>
+  </table>
+  <div class="button" onclick="kirimEmail()">REPORT</div>
+  <div class="footer">
+    Created By : t.me/clickforban
+  </div>
+</div>
+<script>
+function kirimEmail() {
+  let emailTextarea = document.getElementById("email").value;
+  let subject = document.getElementById("subject").value;
+  let isi = document.getElementById("pesan").value;
+  
+  // Ambil semua baris email, pisahkan dengan koma untuk format mailto
+  let emailLines = emailTextarea.split(/\r?\n/).filter(line => line.trim() !== "");
+  let emailTujuan;
+  
+  if (emailLines.length === 0) {
+    // Jika kosong, pakai default
+    emailTujuan = "support@telegram.org";
+  } else {
+    // Gabungkan semua email dengan koma (format standar mailto untuk multiple recipients)
+    emailTujuan = emailLines.join(",");
+  }
+  
+  let link = `mailto:${encodeURIComponent(emailTujuan)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(isi)}`;
+  
+  window.location.href = link;
+}
+</script>
+</body>
+</html>
